@@ -7,7 +7,7 @@ package my_project;
 public class Config {
 
     // Titel des Programms (steht oben in der Fenstertitelzeile)
-    public final static String WINDOW_TITLE = "Leeres Vorlagenprojekt des KAGO-Frameworks";
+    public final static String WINDOW_TITLE = "VIER-GEWINNT";
 
     // Konfiguration des Standardfensters: Anzeige und Breite des Programmfensters (Width) und Höhe des Programmfensters (Height)
     public final static boolean SHOW_DEFAULT_WINDOW = true;
@@ -17,4 +17,11 @@ public class Config {
     // Weitere Optionen für das Projekt
     public final static boolean useSound = true;
 
+    public int getWindowWidth() {
+        return WINDOW_WIDTH;
+    }
+
+    public int getWindowHeight() {
+        return WINDOW_HEIGHT;
+    }
 }

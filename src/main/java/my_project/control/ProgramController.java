@@ -1,6 +1,8 @@
 package my_project.control;
 
 import KAGO_framework.control.ViewController;
+import my_project.Config;
+import my_project.model.*;
 
 /**
  * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
@@ -30,6 +32,11 @@ public class ProgramController {
         this.viewController = viewController;
     }
 
+
+    private Spieler spieler;
+    private VierGewinnt vierGewinnt;
+    private Config config;
+    private Stein stein;
     /**
      * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
      * was zu diesem Zeipunkt passieren muss.
@@ -37,7 +44,15 @@ public class ProgramController {
     public void startProgram() {
         // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
+        this.config = new Config();
+        this.spieler = new Spieler();
+        this.vierGewinnt = new VierGewinnt((double) config.getWindowWidth()/2,(double) config.getWindowHeight()/2, this.spieler, this.viewController);
 
+        viewController.draw(vierGewinnt);
+        viewController.register(vierGewinnt);
+
+        viewController.draw(spieler);
+        viewController.register(spieler);
     }
 
     /**
