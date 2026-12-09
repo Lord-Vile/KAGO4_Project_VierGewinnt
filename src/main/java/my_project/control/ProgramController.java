@@ -36,7 +36,6 @@ public class ProgramController {
     private Spieler spieler;
     private VierGewinnt vierGewinnt;
     private Config config;
-    private Stein stein;
     /**
      * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
      * was zu diesem Zeipunkt passieren muss.
@@ -45,21 +44,34 @@ public class ProgramController {
         // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         this.config = new Config();
+        this.vierGewinnt = new VierGewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
         this.spieler = new Spieler();
-        this.vierGewinnt = new VierGewinnt((double) config.getWindowWidth()/2,(double) config.getWindowHeight()/2, this.spieler, this.viewController);
 
         viewController.draw(vierGewinnt);
         viewController.register(vierGewinnt);
 
         viewController.draw(spieler);
         viewController.register(spieler);
+
     }
 
     /**
      * Diese Methode wird vom ViewController-Objekt automatisch mit jedem Frame aufgerufen (ca. 60mal pro Sekunde)
      * @param dt Zeit seit letztem Frame in Sekunden
      */
-    public void updateProgram(double dt){
 
+    public void updateProgram(double dt){
+        if (vierGewinnt.getPlayed()) {
+            Stein neuerStein = new Stein(vierGewinnt.getX() + vierGewinnt.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, vierGewinnt.getPlayer1Turn(), this.vierGewinnt);
+            viewController.draw(neuerStein);
+            vierGewinnt.setPlayed(false);
+            if (vierGewinnt.getPlayer1Turn()) {
+                vierGewinnt.setPlayer1Turn(false);
+                vierGewinnt.setPlayer2Turn(true);
+            } else {
+                vierGewinnt.setPlayer1Turn(true);
+                vierGewinnt.setPlayer2Turn(false);
+            }
+        }
     }
 }
