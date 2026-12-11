@@ -33,8 +33,8 @@ public class ProgramController {
     }
 
 
-    private Spieler spieler;
-    private VierGewinnt vierGewinnt;
+    private Viergewinnt vierGewinnt;
+    private Spieler1 spieler;
     private Config config;
     /**
      * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
@@ -44,8 +44,8 @@ public class ProgramController {
         // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         this.config = new Config();
-        this.vierGewinnt = new VierGewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
-        this.spieler = new Spieler();
+        this.vierGewinnt = new Viergewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
+        this.spieler = new Spieler1(vierGewinnt);
 
         viewController.draw(vierGewinnt);
         viewController.register(vierGewinnt);
@@ -61,16 +61,19 @@ public class ProgramController {
      */
 
     public void updateProgram(double dt){
-        if (vierGewinnt.getPlayed()) {
-            Stein neuerStein = new Stein(vierGewinnt.getX() + vierGewinnt.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, vierGewinnt.getPlayer1Turn(), this.vierGewinnt);
+        if (spieler.getPlayed()) {
+            System.out.println(spieler.getX());
+            System.out.println(spieler.getWidth());
+            System.out.println(spieler.getSpalte());
+            Stein neuerStein = new Stein(vierGewinnt.getX() + spieler.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, spieler.getPlayer1Turn(), this.vierGewinnt, this.spieler);
             viewController.draw(neuerStein);
-            vierGewinnt.setPlayed(false);
-            if (vierGewinnt.getPlayer1Turn()) {
-                vierGewinnt.setPlayer1Turn(false);
-                vierGewinnt.setPlayer2Turn(true);
+            spieler.setPlayed(false);
+            if (spieler.getPlayer1Turn()) {
+                spieler.setPlayer1Turn(false);
+                spieler.setPlayer2Turn(true);
             } else {
-                vierGewinnt.setPlayer1Turn(true);
-                vierGewinnt.setPlayer2Turn(false);
+                spieler.setPlayer1Turn(true);
+                spieler.setPlayer2Turn(false);
             }
         }
     }

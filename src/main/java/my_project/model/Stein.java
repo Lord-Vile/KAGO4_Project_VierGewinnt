@@ -8,22 +8,23 @@ import java.awt.*;
 public class Stein extends GraphicalObject{
     private double x;
     private double y;
-    private double radius = 15;
+    private double radius = 20;
     private boolean player1Turn;
-    private VierGewinnt vierGewinnt;
+    private Viergewinnt vierGewinnt;
+    private Spieler1 spieler;
     private int spalte;
     private int zeile[];
-    private boolean animationFinished = true;
 
-    public Stein(double x, double y, boolean turn, VierGewinnt vierGewinnt) {
+    public Stein(double x, double y, boolean turn, Viergewinnt vierGewinnt, Spieler1 spieler) {
         this.x = x;
         this.y = y;
         this.player1Turn = turn;
         System.out.println("Stein: " + x + " " + y);
         this.vierGewinnt = vierGewinnt;
+        this.spieler = spieler;
         zeile = new int[5];
-        zeile = vierGewinnt.getZeile();
-        spalte = vierGewinnt.getSpalte();
+        zeile = spieler.getZeile();
+        spalte = spieler.getSpalte();
     }
 
     @Override

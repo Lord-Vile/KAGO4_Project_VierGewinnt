@@ -1,12 +1,11 @@
 package my_project.model;
 
-import KAGO_framework.control.ViewController;
 import KAGO_framework.model.InteractiveGraphicalObject;
 import KAGO_framework.view.DrawTool;
 
 import java.awt.event.MouseEvent;
 
-public class VierGewinnt extends InteractiveGraphicalObject {
+public class Spieler1 extends InteractiveGraphicalObject {
     private boolean player1Turn = true;
     private boolean player2Turn = false;
     private boolean played = false;
@@ -19,23 +18,11 @@ public class VierGewinnt extends InteractiveGraphicalObject {
     private boolean zähleZeile;
     private double timer = 0;
 
-    public VierGewinnt(double x, double y){
-        this.x = x;
-        this.y = y;
+    public Spieler1(Viergewinnt vierGewinnt) {
+        this.x = vierGewinnt.getX();
+        this.y = vierGewinnt.getY();
         System.out.println("VierGewinnt created");
         zeile = new int[6];
-    }
-
-    @Override
-    public void draw(DrawTool drawTool) {
-        drawTool.setCurrentColor(125,125,125,150);
-        drawTool.drawFilledRectangle(x, y, 7*width, 6*height);
-        drawTool.setCurrentColor(20,20,150,255);
-        for (int i = 0; i < 7; i++){
-            for (int j = 0; j < 6; j++){
-                drawTool.drawRectangle(x+i*width, y+j*height, width, height);
-            }
-        }
     }
 
     @Override
