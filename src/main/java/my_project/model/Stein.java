@@ -2,50 +2,31 @@ package my_project.model;
 
 import KAGO_framework.model.GraphicalObject;
 import KAGO_framework.view.DrawTool;
+import java.awt.Color;
+import java.awt.Font;
 
-import java.awt.*;
+/** Die Zielposition steht beim Einwurf fest, auch wenn schon der nächste Zug folgt. */
+public class Stein extends GraphicalObject {
+    private final double zielY;
+    private final char farbe;
 
-public class Stein extends GraphicalObject{
-    private double x;
-    private double y;
-    private double radius = 20;
-    private boolean player1Turn;
-    private Viergewinnt vierGewinnt;
-    private Spieler1 spieler;
-    private int spalte;
-    private int zeile[];
-
-    public Stein(double x, double y, boolean turn, Viergewinnt vierGewinnt, Spieler1 spieler) {
+    public Stein(double x, double zielY, char farbe) {
         this.x = x;
-        this.y = y;
-        this.player1Turn = turn;
-        System.out.println("Stein: " + x + " " + y);
-        this.vierGewinnt = vierGewinnt;
-        this.spieler = spieler;
-        zeile = new int[5];
-        zeile = spieler.getZeile();
-        spalte = spieler.getSpalte();
+        this.y = 68;
+        this.zielY = zielY;
+        this.farbe = farbe;
+        radius = 23;
     }
 
-    @Override
-    public void draw(DrawTool drawTool){
-        if (player1Turn){
-            drawTool.setCurrentColor(Color.BLUE);
-        }else {
-            drawTool.setCurrentColor(Color.RED);
-        }
-        drawTool.drawCircle(x, y, radius);
-        drawTool.drawFilledCircle(x, y, radius);
+    @Override public void update(double dt) {
+        y = Math.min(zielY, y + 740 * dt);
     }
 
-    @Override
-    public void update(double dt){
-        animation(dt);
-    }
-
-    public void animation(double dt){
-        if (this.y <= this.vierGewinnt.getY() + (6.5 - zeile[spalte])*vierGewinnt.getHeight()) {
-            this.y += 200 * dt;
-        }
+    @Override public void draw(DrawTool d) {
+        d.setCurrentColor(farbe == 'B' ? new Color(32, 99, 215) : new Color(206, 56, 49));
+        d.drawFilledCircle(x, y, radius);
+        d.setCurrentColor(Color.WHITE);
+        d.formatText("SansSerif", Font.BOLD, 16);
+        d.drawText(x - 6, y + 6, Character.toString(farbe));
     }
 }
