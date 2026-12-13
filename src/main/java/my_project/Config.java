@@ -15,7 +15,8 @@ public class Config {
     public final static int WINDOW_HEIGHT = 600+29;   // Effektive Höhe ist etwa 29 Pixel geringer (Titelleiste wird mitgezählt)
 
     // Weitere Optionen für das Projekt
-    public final static boolean useSound = true;
+    // Das Spiel nutzt keine Audiodateien. Die JAR läuft damit auch ohne JavaFX.
+    public final static boolean useSound = false;
 
     public int getWindowWidth() {
         return WINDOW_WIDTH;
