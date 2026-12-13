@@ -1,80 +1,56 @@
 package my_project.control;
 
 import KAGO_framework.control.ViewController;
-import my_project.Config;
 import my_project.model.*;
 
-/**
- * Ein Objekt der Klasse ProgramController dient dazu das Programm zu steuern.
- * Hinweise:
- * - Der Konstruktor sollte nicht geändert werden.
- * - Sowohl die startProgram()- als auch die updateProgram(...)-Methoden müssen vorhanden sein und ihre Signatur sollte
- *   nicht geändert werden
- * - Zusätzliche Methoden sind natürlich gar kein Problem
- */
+/** KAGO-Einstieg und Steuerung des Spiels an einem Rechner. */
 public class ProgramController {
+    private final ViewController viewController;
+    private final Viergewinnt brett = new Viergewinnt(70, 80);
+    private ClientVierGewinnt client;
+    private Partie lokal;
+    private char beginn = 'B';
 
-    //Attribute
-
-
-    // Referenzen
-    private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
-// deklariert eine Referenz für ein Objekt der Klasse House
-
-    /**
-     * Konstruktor
-     * Dieser legt das Objekt der Klasse ProgramController an, das den Programmfluss steuert.
-     * Damit der ProgramController auf das Fenster zugreifen kann, benötigt er eine Referenz auf das Objekt
-     * der Klasse viewController. Diese wird als Parameter übergeben.
-     * @param viewController das viewController-Objekt des Programms
-     */
-    public ProgramController(ViewController viewController){
+    public ProgramController(ViewController viewController) {
         this.viewController = viewController;
     }
 
-
-    private Viergewinnt vierGewinnt;
-    private Spieler1 spieler;
-    private Config config;
-    /**
-     * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
-     * was zu diesem Zeipunkt passieren muss.
-     */
     public void startProgram() {
-        // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
-        // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
-        this.config = new Config();
-        this.vierGewinnt = new Viergewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
-        this.spieler = new Spieler1(vierGewinnt);
-
-        viewController.draw(vierGewinnt);
-        viewController.register(vierGewinnt);
-
-        viewController.draw(spieler);
-        viewController.register(spieler);
-
+        viewController.draw(brett);
+        viewController.register(new Spieler1(brett, this));
+        client = ClientVierGewinnt.fuerFenster(viewController.getDrawFrame(), brett);
+        if (client == null) {
+            brett.rolle("Zwei an einem Rechner");
+            neuePartie();
+        }
     }
 
-    /**
-     * Diese Methode wird vom ViewController-Objekt automatisch mit jedem Frame aufgerufen (ca. 60mal pro Sekunde)
-     * @param dt Zeit seit letztem Frame in Sekunden
-     */
+    public void updateProgram(double dt) {
+        if (client != null) client.aktualisieren();
+    }
 
-    public void updateProgram(double dt){
-        if (spieler.getPlayed()) {
-            System.out.println(spieler.getX());
-            System.out.println(spieler.getWidth());
-            System.out.println(spieler.getSpalte());
-            Stein neuerStein = new Stein(vierGewinnt.getX() + spieler.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, spieler.getPlayer1Turn(), this.vierGewinnt, this.spieler);
-            viewController.draw(neuerStein);
-            spieler.setPlayed(false);
-            if (spieler.getPlayer1Turn()) {
-                spieler.setPlayer1Turn(false);
-                spieler.setPlayer2Turn(true);
-            } else {
-                spieler.setPlayer1Turn(true);
-                spieler.setPlayer2Turn(false);
-            }
+    public void ziehen(int spalte) {
+        if (client != null) {
+            client.ziehen(spalte);
+            return;
         }
+        if (lokal.beendet()) return;
+        String fehler = lokal.ziehen(lokal.amZug(), spalte);
+        if (fehler == null) brett.anzeigen(new Spielstand(lokal));
+        else if (fehler.equals("VOLL")) brett.status("Diese Spalte ist voll. Wähle eine andere.");
+    }
+
+    public void aktion() {
+        if (client != null) {
+            client.aktion();
+        } else if (lokal.beendet()) {
+            beginn = beginn == 'B' ? 'R' : 'B';
+            neuePartie();
+        }
+    }
+
+    private void neuePartie() {
+        lokal = new Partie(beginn);
+        brett.anzeigen(new Spielstand(lokal));
     }
 }
