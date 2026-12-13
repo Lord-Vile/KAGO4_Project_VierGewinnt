@@ -4,16 +4,32 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.0.10'
 }
 
+application {
+    mainClass = 'MainProgram'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('netztest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'my_project.model.Netztest'
+}
+
+check.dependsOn netztest
+
 jar {
     manifest {
-        attributes 'Main-Class': 'main.Main'
+        attributes 'Main-Class': 'MainProgram'
     }
 }
 
 task fatJar(type: Jar) {
     manifest.from jar.manifest
     from {
-        configurations.runtime.collect { it.isDirectory() ? it : zipTree(it) }
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
     with jar
 }
