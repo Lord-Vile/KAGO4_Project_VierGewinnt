@@ -13,7 +13,9 @@ public class Stein extends GraphicalObject{
     private Viergewinnt vierGewinnt;
     private Spieler1 spieler;
     private int spalte;
-    private int zeile[];
+    // *** KI generiert ***
+    private int zeile;
+    // *** Ende KI-Generierung ***
 
     public Stein(double x, double y, boolean turn, Viergewinnt vierGewinnt, Spieler1 spieler) {
         this.x = x;
@@ -22,8 +24,10 @@ public class Stein extends GraphicalObject{
         System.out.println("Stein: " + x + " " + y);
         this.vierGewinnt = vierGewinnt;
         this.spieler = spieler;
-        zeile = new int[5];
+        // *** KI generiert ***
+        // Jeder Stein behält seine eigene Fallhöhe.
         zeile = spieler.getZeile();
+        // *** Ende KI-Generierung ***
         spalte = spieler.getSpalte();
     }
 
@@ -44,8 +48,14 @@ public class Stein extends GraphicalObject{
     }
 
     public void animation(double dt){
-        if (this.y <= this.vierGewinnt.getY() + (6.5 - zeile[spalte])*vierGewinnt.getHeight()) {
+        // *** KI generiert ***
+        double ziel = this.vierGewinnt.getY() + (6.5 - zeile)*vierGewinnt.getHeight();
+        if (this.y < ziel) {
             this.y += 200 * dt;
+            if (this.y > ziel){
+                this.y = ziel;
+            }
         }
+        // *** Ende KI-Generierung ***
     }
 }
