@@ -1,4 +1,3 @@
-// *** KI generiert ***
 // Fehlende Brettklasse nach eurer VierGewinnt.java aus Commit 945d267 wiederhergestellt.
 package my_project.model;
 
@@ -13,7 +12,6 @@ public class Viergewinnt extends InteractiveGraphicalObject {
         width = 60;
         height = 60;
     }
-    // *** Ende KI-Generierung ***
 
     // Originale Zeichenmethode aus VierGewinnt.java (945d267).
     @Override

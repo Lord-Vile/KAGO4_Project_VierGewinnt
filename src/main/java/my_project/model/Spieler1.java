@@ -1,9 +1,7 @@
 package my_project.model;
 
 import KAGO_framework.model.InteractiveGraphicalObject;
-// *** KI generiert ***
 import KAGO_framework.model.abitur.datenstrukturen.List;
-// *** Ende KI-Generierung ***
 import KAGO_framework.view.DrawTool;
 
 import java.awt.event.MouseEvent;
@@ -17,13 +15,11 @@ public class Spieler1 extends InteractiveGraphicalObject {
     private double width = 60;
     private double height = 60;
     private int spalte;
-    // *** KI generiert ***
     // Jede der sieben Spalten enthält die Spielernummern von unten nach oben.
     private List<List<Integer>> zeile = new List<List<Integer>>();
     private int zuege = 0;
     private String ergebnis = "";
     private ClientVierGewinnt client;
-    // *** Ende KI-Generierung ***
     private boolean zähleZeile;
     private double timer = 0;
 
@@ -31,27 +27,22 @@ public class Spieler1 extends InteractiveGraphicalObject {
         this.x = vierGewinnt.getX();
         this.y = vierGewinnt.getY();
         System.out.println("VierGewinnt created");
-        // *** KI generiert ***
         for (int i = 0; i < 7; i++){
             zeile.append(new List<Integer>());
         }
-        // *** Ende KI-Generierung ***
     }
 
     @Override
     public void update(double dt){
-        // *** KI generiert ***
         // Erst den letzten Stein vom ProgramController zeichnen lassen.
         if (client != null && !played && !zähleZeile){
             client.aktualisieren(this);
         }
-        // *** Ende KI-Generierung ***
         if (timer > 0){
             timer -= dt;
         }
 
         if (zähleZeile){
-            // *** KI generiert ***
             int nummer = 1;
             if (player2Turn){
                 nummer = 2;
@@ -71,7 +62,6 @@ public class Spieler1 extends InteractiveGraphicalObject {
             }
             // Der Controller darf den Stein erst nach dem Eintragen zeichnen.
             played = true;
-            // *** Ende KI-Generierung ***
             zähleZeile = false;
         }
     }
@@ -84,7 +74,6 @@ public class Spieler1 extends InteractiveGraphicalObject {
     }
 
     public void erstelleStein(int x){
-        // *** KI generiert ***
         if (played || zähleZeile || !ergebnis.isEmpty()){
             return;
         }
@@ -131,7 +120,6 @@ public class Spieler1 extends InteractiveGraphicalObject {
             player2Turn = false;
         }
     }
-    // *** Ende KI-Generierung ***
 
     public boolean getPlayed() {
         return played;
@@ -181,7 +169,6 @@ public class Spieler1 extends InteractiveGraphicalObject {
         this.player2Turn = player2Turn;
     }
 
-    // *** KI generiert ***
     private List<Integer> getSpalte(int nummer){
         zeile.toFirst();
         for (int i = 0; i < nummer; i++){
@@ -243,7 +230,6 @@ public class Spieler1 extends InteractiveGraphicalObject {
             drawTool.drawText(x, y + 6*height + 30, client.getMeldung(player1Turn));
         }
     }
-    // *** Ende KI-Generierung ***
 
 
 }

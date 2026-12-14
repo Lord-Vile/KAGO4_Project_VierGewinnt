@@ -1,6 +1,5 @@
 package my_project.model;
 
-// *** KI generiert ***
 import KAGO_framework.model.abitur.datenstrukturen.Queue;
 import KAGO_framework.model.abitur.netz.Client;
 import javax.swing.JOptionPane;
@@ -115,4 +114,3 @@ public class ClientVierGewinnt extends Client {
         return farbe + " - dein Gegner ist am Zug.";
     }
 }
-// *** Ende KI-Generierung ***
