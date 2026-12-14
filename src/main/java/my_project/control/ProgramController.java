@@ -44,7 +44,7 @@ public class ProgramController {
         // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         this.config = new Config();
-        this.vierGewinnt = new Viergewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
+        this.vierGewinnt = new Viergewinnt((config.getWindowWidth() - 420)/2, 62);
         this.spieler = new Spieler1(vierGewinnt);
         spieler.setClient(ClientVierGewinnt.auswaehlen());
 
@@ -67,7 +67,10 @@ public class ProgramController {
             System.out.println(spieler.getWidth());
             System.out.println(spieler.getSpalte());
             Stein neuerStein = new Stein(vierGewinnt.getX() + spieler.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, spieler.getPlayer1Turn(), this.vierGewinnt, this.spieler);
+            // KAGO zeichnet der Reihe nach. Das Brett muss vor allen Steinen liegen.
+            viewController.removeDrawable(vierGewinnt);
             viewController.draw(neuerStein);
+            viewController.draw(vierGewinnt);
             spieler.setPlayed(false);
             spieler.spielerWechseln();
         }
