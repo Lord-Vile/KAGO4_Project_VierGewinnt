@@ -4,25 +4,32 @@ package my_project.model;
 import KAGO_framework.model.InteractiveGraphicalObject;
 import KAGO_framework.view.DrawTool;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
 public class Viergewinnt extends InteractiveGraphicalObject {
+
+    private BufferedImage spielbrett;
 
     public Viergewinnt(double x, double y){
         this.x = x;
         this.y = y;
         width = 60;
-        height = 60;
+        height = 76;
     }
 
-    // Originale Zeichenmethode aus VierGewinnt.java (945d267).
+    // Nur die Spielfenster laden das Bild. Der Server braucht nur die Regeln.
     @Override
     public void draw(DrawTool drawTool) {
-        drawTool.setCurrentColor(125,125,125,150);
-        drawTool.drawFilledRectangle(x, y, 7*width, 6*height);
-        drawTool.setCurrentColor(20,20,150,255);
-        for (int i = 0; i < 7; i++){
-            for (int j = 0; j < 6; j++){
-                drawTool.drawRectangle(x+i*width, y+j*height, width, height);
+        if (spielbrett == null){
+            try {
+                spielbrett = ImageIO.read(Viergewinnt.class.getResource("/graphic/Spielbrett.png"));
+            } catch (IOException e){
+                throw new IllegalStateException("Spielbrett konnte nicht geladen werden.", e);
             }
         }
+        // Die erste Lochmitte liegt bei 50 Pixeln, die halbe Feldhöhe ist 38.
+        drawTool.drawImage(spielbrett, x, y - 12);
     }
 }

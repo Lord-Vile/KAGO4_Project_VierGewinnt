@@ -12,8 +12,8 @@ public class Spieler1 extends InteractiveGraphicalObject {
     private boolean played = false;
     private double x;
     private double y;
-    private double width = 60;
-    private double height = 60;
+    private double width;
+    private double height;
     private int spalte;
     // Jede der sieben Spalten enthält die Spielernummern von unten nach oben.
     private List<List<Integer>> zeile = new List<List<Integer>>();
@@ -26,6 +26,8 @@ public class Spieler1 extends InteractiveGraphicalObject {
     public Spieler1(Viergewinnt vierGewinnt) {
         this.x = vierGewinnt.getX();
         this.y = vierGewinnt.getY();
+        this.width = vierGewinnt.getWidth();
+        this.height = vierGewinnt.getHeight();
         System.out.println("VierGewinnt created");
         for (int i = 0; i < 7; i++){
             zeile.append(new List<Integer>());
@@ -224,10 +226,10 @@ public class Spieler1 extends InteractiveGraphicalObject {
     public void draw(DrawTool drawTool){
         if (!ergebnis.isEmpty()){
             drawTool.setCurrentColor(20,20,150,255);
-            drawTool.drawText(x, y + 6*height + 30, ergebnis);
+            drawTool.drawText(x, y + 6*height + 46, ergebnis);
         } else if (client != null){
             drawTool.setCurrentColor(20,20,150,255);
-            drawTool.drawText(x, y + 6*height + 30, client.getMeldung(player1Turn));
+            drawTool.drawText(x, y + 6*height + 46, client.getMeldung(player1Turn));
         }
     }
 
