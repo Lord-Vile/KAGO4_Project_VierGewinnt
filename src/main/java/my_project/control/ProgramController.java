@@ -1,6 +1,7 @@
 package my_project.control;
 
 import KAGO_framework.control.ViewController;
+import KAGO_framework.model.abitur.datenstrukturen.Queue;
 import my_project.Config;
 import my_project.model.*;
 
@@ -36,6 +37,7 @@ public class ProgramController {
     private Viergewinnt vierGewinnt;
     private Spieler1 spieler;
     private Config config;
+    private final Queue<Stein> steine = new Queue<Stein>();
     /**
      * Diese Methode wird genau ein mal nach Programmstart aufgerufen. Hier sollte also alles geregelt werden,
      * was zu diesem Zeipunkt passieren muss.
@@ -62,6 +64,15 @@ public class ProgramController {
      */
 
     public void updateProgram(double dt){
+        if (spieler.getNeustart()){
+            // Auch Steine entfernen, die gerade noch fallen.
+            while (!steine.isEmpty()){
+                viewController.removeDrawable(steine.front());
+                steine.dequeue();
+            }
+            spieler.neueRunde();
+            return;
+        }
         if (spieler.getPlayed()) {
             System.out.println(spieler.getX());
             System.out.println(spieler.getWidth());
@@ -69,6 +80,7 @@ public class ProgramController {
             Stein neuerStein = new Stein(vierGewinnt.getX() + spieler.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, spieler.getPlayer1Turn(), this.vierGewinnt, this.spieler);
             // KAGO zeichnet der Reihe nach. Das Brett muss vor allen Steinen liegen.
             viewController.removeDrawable(vierGewinnt);
+            steine.enqueue(neuerStein);
             viewController.draw(neuerStein);
             viewController.draw(vierGewinnt);
             spieler.setPlayed(false);
