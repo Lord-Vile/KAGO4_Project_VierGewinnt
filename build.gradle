@@ -4,7 +4,6 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.0.10'
 }
 
-// *** KI generiert ***
 application {
     mainClass = 'MainProgram'
 }
@@ -12,22 +11,17 @@ application {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
-// *** Ende KI-Generierung ***
 
 jar {
     manifest {
-        // *** KI generiert ***
         attributes 'Main-Class': 'MainProgram'
-        // *** Ende KI-Generierung ***
     }
 }
 
 task fatJar(type: Jar) {
     manifest.from jar.manifest
     from {
-        // *** KI generiert ***
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
-        // *** Ende KI-Generierung ***
     }
     with jar
 }
