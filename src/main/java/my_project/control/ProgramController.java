@@ -46,6 +46,9 @@ public class ProgramController {
         this.config = new Config();
         this.vierGewinnt = new Viergewinnt((double) config.getWindowWidth()/8,(double) config.getWindowHeight()/8);
         this.spieler = new Spieler1(vierGewinnt);
+        // *** KI generiert ***
+        spieler.setClient(ClientVierGewinnt.auswaehlen());
+        // *** Ende KI-Generierung ***
 
         viewController.draw(vierGewinnt);
         viewController.register(vierGewinnt);
@@ -68,13 +71,9 @@ public class ProgramController {
             Stein neuerStein = new Stein(vierGewinnt.getX() + spieler.getSpalte() * vierGewinnt.getWidth() + vierGewinnt.getWidth()/2, 30, spieler.getPlayer1Turn(), this.vierGewinnt, this.spieler);
             viewController.draw(neuerStein);
             spieler.setPlayed(false);
-            if (spieler.getPlayer1Turn()) {
-                spieler.setPlayer1Turn(false);
-                spieler.setPlayer2Turn(true);
-            } else {
-                spieler.setPlayer1Turn(true);
-                spieler.setPlayer2Turn(false);
-            }
+            // *** KI generiert ***
+            spieler.spielerWechseln();
+            // *** Ende KI-Generierung ***
         }
     }
 }
