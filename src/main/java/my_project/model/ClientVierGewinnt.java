@@ -11,6 +11,7 @@ public class ClientVierGewinnt extends Client {
     private boolean gestartet;
     private boolean gesendet;
     private boolean beendet;
+    private ServerVierGewinnt eigenerServer;
     private String meldung = "Verbinde ...";
 
     public ClientVierGewinnt(String ip){
@@ -41,6 +42,7 @@ public class ClientVierGewinnt extends Client {
             JOptionPane.showMessageDialog(null, "Verbindung fehlgeschlagen. Das Spiel startet lokal.");
             return null;
         }
+        client.eigenerServer = server;
         return client;
     }
 
@@ -76,6 +78,9 @@ public class ClientVierGewinnt extends Client {
             int spalte = nachricht.charAt(4) - '1';
             spieler.waehleSpalte(spalte);
             gesendet = false;
+        } else if (nachricht.equals("NEUSTART")){
+            gesendet = false;
+            spieler.neustartAnfordern();
         } else if (nachricht.equals("FEHLER")){
             gesendet = false;
         } else if (nachricht.equals("BELEGT")){
@@ -87,6 +92,25 @@ public class ClientVierGewinnt extends Client {
             beendet = true;
             meldung = "Verbindung getrennt. Bitte neu starten.";
             close();
+        }
+    }
+
+    public boolean istBeendet(){
+        return beendet;
+    }
+
+    public ClientVierGewinnt neuVerbinden(){
+        close();
+        if (eigenerServer != null){
+            eigenerServer.close();
+        }
+        return auswaehlen();
+    }
+
+    public void neustartSenden(){
+        if (gestartet && !gesendet){
+            gesendet = true;
+            send("NEUSTART");
         }
     }
 

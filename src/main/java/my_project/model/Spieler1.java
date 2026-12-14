@@ -4,6 +4,9 @@ import KAGO_framework.model.InteractiveGraphicalObject;
 import KAGO_framework.model.abitur.datenstrukturen.List;
 import KAGO_framework.view.DrawTool;
 
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
 public class Spieler1 extends InteractiveGraphicalObject {
@@ -16,12 +19,14 @@ public class Spieler1 extends InteractiveGraphicalObject {
     private double height;
     private int spalte;
     // Jede der sieben Spalten enthält die Spielernummern von unten nach oben.
-    private List<List<Integer>> zeile = new List<List<Integer>>();
+    private List<List<Integer>> zeile;
     private int zuege = 0;
     private String ergebnis = "";
     private ClientVierGewinnt client;
     private boolean zähleZeile;
     private double timer = 0;
+    private final Rectangle neustartKnopf;
+    private boolean neustart;
 
     public Spieler1(Viergewinnt vierGewinnt) {
         this.x = vierGewinnt.getX();
@@ -29,6 +34,24 @@ public class Spieler1 extends InteractiveGraphicalObject {
         this.width = vierGewinnt.getWidth();
         this.height = vierGewinnt.getHeight();
         System.out.println("VierGewinnt created");
+        neustartKnopf = new Rectangle((int)(x + 7*width) - 128, (int)(y + 6*height) + 32, 128, 34);
+        neueRunde();
+    }
+
+    public void neueRunde(){
+        player1Turn = true;
+        player2Turn = false;
+        played = false;
+        zähleZeile = false;
+        timer = 0;
+        spalte = 0;
+        zuege = 0;
+        ergebnis = "";
+        neustart = false;
+        zeile = new List<List<Integer>>();
+        if (client != null && client.istBeendet()){
+            client = client.neuVerbinden();
+        }
         for (int i = 0; i < 7; i++){
             zeile.append(new List<Integer>());
         }
@@ -37,7 +60,7 @@ public class Spieler1 extends InteractiveGraphicalObject {
     @Override
     public void update(double dt){
         // Erst den letzten Stein vom ProgramController zeichnen lassen.
-        if (client != null && !played && !zähleZeile){
+        if (client != null && !played && !zähleZeile && !neustart){
             client.aktualisieren(this);
         }
         if (timer > 0){
@@ -69,10 +92,35 @@ public class Spieler1 extends InteractiveGraphicalObject {
     }
     @Override
     public void mousePressed(MouseEvent e){
-        if (e.getButton() == MouseEvent.BUTTON1 && timer <= 0) {
+        if (e.getButton() != MouseEvent.BUTTON1 || neustart){
+            return;
+        }
+        if (istVorbei()){
+            if (neustartKnopf.contains(e.getPoint())){
+                if (client == null || client.istBeendet()){
+                    neustartAnfordern();
+                } else {
+                    client.neustartSenden();
+                }
+            }
+            return;
+        }
+        if (timer <= 0 && e.getY() < y + 6*height) {
             System.out.println("VierGewinnt clicked");
             erstelleStein(e.getX());
         }
+    }
+
+    public boolean istVorbei(){
+        return !ergebnis.isEmpty() || (client != null && client.istBeendet());
+    }
+
+    public void neustartAnfordern(){
+        neustart = true;
+    }
+
+    public boolean getNeustart(){
+        return neustart;
     }
 
     public void erstelleStein(int x){
@@ -224,9 +272,22 @@ public class Spieler1 extends InteractiveGraphicalObject {
 
     @Override
     public void draw(DrawTool drawTool){
-        if (!ergebnis.isEmpty()){
+        if (istVorbei()){
+            String text = ergebnis;
+            if (client != null && client.istBeendet()){
+                text = client.getMeldung(player1Turn);
+            }
             drawTool.setCurrentColor(20,20,150,255);
-            drawTool.drawText(x, y + 6*height + 46, ergebnis);
+            drawTool.drawText(x, y + 6*height + 54, text);
+
+            // Die Klickfläche ist genau so groß wie der gezeichnete Knopf.
+            Graphics2D g = drawTool.getGraphics2D();
+            Rectangle k = neustartKnopf;
+            drawTool.setCurrentColor(0,113,77,255);
+            g.fillRoundRect(k.x, k.y, k.width, k.height, 18, 18);
+            drawTool.setCurrentColor(255,255,255,255);
+            drawTool.formatText("SansSerif", Font.BOLD, 14);
+            drawTool.drawText(k.x + (k.width - g.getFontMetrics().stringWidth("Neustart"))/2, k.y + 22, "Neustart");
         } else if (client != null){
             drawTool.setCurrentColor(20,20,150,255);
             drawTool.drawText(x, y + 6*height + 46, client.getMeldung(player1Turn));

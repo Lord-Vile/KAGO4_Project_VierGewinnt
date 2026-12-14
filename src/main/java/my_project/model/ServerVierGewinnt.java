@@ -33,6 +33,14 @@ public class ServerVierGewinnt extends Server {
     @Override
     public synchronized void processMessage(String pClientIP, int pClientPort, String pMessage) {
         // Person 2
+        if ("NEUSTART".equals(pMessage) && spieler != null && spieler.istVorbei()){
+            if ((spieler1.getIp().equals(pClientIP) && spieler1.getPort() == pClientPort)
+                    || (spieler2.getIp().equals(pClientIP) && spieler2.getPort() == pClientPort)){
+                spieler.neueRunde();
+                sendToAll("NEUSTART");
+                return;
+            }
+        }
         if (spieler == null || !pMessage.startsWith("ZUG ") || pMessage.length() != 5) {
             send(pClientIP, pClientPort, "FEHLER");
             return;
