@@ -46,7 +46,7 @@ public class Stein extends GraphicalObject{
     public void animation(double dt){
         double ziel = this.vierGewinnt.getY() + (6.5 - zeile)*vierGewinnt.getHeight();
         if (this.y < ziel) {
-            this.y += 200 * dt;
+            this.y += 400 * dt;
             if (this.y > ziel){
                 this.y = ziel;
             }

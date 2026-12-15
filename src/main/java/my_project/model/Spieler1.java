@@ -293,6 +293,4 @@ public class Spieler1 extends InteractiveGraphicalObject {
             drawTool.drawText(x, y + 6*height + 46, client.getMeldung(player1Turn));
         }
     }
-
-
 }

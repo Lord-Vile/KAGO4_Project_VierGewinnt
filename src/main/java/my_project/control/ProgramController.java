@@ -46,7 +46,7 @@ public class ProgramController {
         // Erstelle ein Objekt der Klasse House und initialisiere damit die Referenz house1
         // Teile dem ViewController-Objekt mit, dass das House-Objekt gezeichnet werden soll
         this.config = new Config();
-        this.vierGewinnt = new Viergewinnt((config.getWindowWidth() - 420)/2, 62);
+        this.vierGewinnt = new Viergewinnt((config.getWindowWidth() - 415)/2, 62);
         this.spieler = new Spieler1(vierGewinnt);
         spieler.setClient(ClientVierGewinnt.auswaehlen());
 
